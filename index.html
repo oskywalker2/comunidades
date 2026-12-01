@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encuentra tu comunidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF1EA;--sf:#fff;--ink:#1D2A23;--mut:#56665C;--ac:#2F6B57;--on:#fff;--ac2:#B9742A;--ln:#C9D4C6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A16;--sf:#1B2620;--ink:#E4ECE5;--mut:#9DB0A3;--ac:#7DBBA3;--on:#10201A;--ac2:#E0A560;--ln:#2E3C34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121A16;--sf:#1B2620;--ink:#E4ECE5;--mut:#9DB0A3;--ac:#7DBBA3;--on:#10201A;--ac2:#E0A560;--ln:#2E3C34;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:2.1rem;line-height:1.05;font-weight:800;margin:8px 0 6px;letter-spacing:-.02em}
+.lead{color:var(--mut);margin:0 0 22px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:600;padding:0;margin-bottom:8px;display:flex;justify-content:space-between;width:100%;align-items:center}
+legend label{font-weight:400;font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{font:inherit;font-size:.92rem;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer}
+.ch button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+h2{font-size:1.1rem;margin:28px 0 12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h3{margin:0;font-size:1.15rem}
+.sub{color:var(--mut);font-size:.88rem;margin:2px 0 10px}
+.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--ac2)}
+.pc{font-weight:800;font-size:1.3rem;float:right;color:var(--ac2)}
+.rs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none;font-size:.84rem}
+.rs li{padding:2px 9px;border-radius:6px;background:var(--bg)}
+.nt{font-size:.88rem;margin:6px 0}
+.cf{font-size:.8rem;color:var(--mut)}
+.cf a{color:var(--ac)}
+.more{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--ac);background:none;color:var(--ac);cursor:pointer}
+.emp{color:var(--mut);padding:20px 0}
+footer{color:var(--mut);font-size:.8rem;margin-top:26px}
+</style></head><body><main>
+<h1>¿Dónde encajas?</h1>
+<p class="lead">Responde lo que te importe y deja el resto. Te mostramos las comunidades de Cataluña más afines.</p>
+<form id="f" onsubmit="return false"></form>
+<h2 id="rt" aria-live="polite"></h2>
+<div id="out"></div>
+<footer>Datos del directorio «Viure en comunitat» y de las webs de cada proyecto (noviembre de 2026). Las distancias son aproximadas, en coche desde Barcelona. Confirma siempre con la comunidad antes de ir.</footer>
+</main>
+<script>
+const D=[{"n":"Tierraluz","z":"Arbúcies (Selva)","m":"R","x":["v","e"],"d":1.25,"p":11,"k":6,"a":["vegetariana"],"e":"eclectica","s":"activa","c":3,"w":"https://www.tierraluz.es/","co":"Voluntariado 5 h/día (>3 meses); semivoluntariado 2 h/día por 20 €/día","t":"Fundada por 3 familias. El PDF menciona nudistas. Gobernanza por confirmar."},{"n":"Can Benet Vives","z":"Montnegre","m":"T","x":["r","v"],"d":1,"p":null,"k":null,"a":[],"e":"eclectica","s":"activa","c":3,"w":"https://canbenetvives.org/","co":"Voluntariado hasta 30 h/semana","t":"Campus de la Fundació Fericgla: espiritualidad activa, retiros y talleres."},{"n":"Amara Valley","z":"Porqueres (Pla de l’Estany)","m":"T","x":["v","r"],"d":1.75,"p":17,"k":3,"a":["vegana","vegetariana"],"e":"?","s":"sin verificar","c":1,"w":"https://amaravalley.com/","co":"Voluntariado 5-6 h x 5 días","t":"Habitación compartida, yoga. Su web bloquea el acceso automático."},{"n":"La Casa del Bosc","z":"Lleida (comarca por confirmar)","m":"R","x":["v"],"d":2.5,"p":1,"k":3,"a":["vegetariana"],"e":"eclectica","s":"sin verificar","c":1,"w":"https://wwoof.es/es/host/33925-countryside-house-organic-farm-artistic-and-spiritual-events","co":"WWOOF 4 h x 6 días; caravana o cámping","t":"Eventos artísticos y espirituales."},{"n":"La Solana de Riambau","z":"Alt Empordà","m":"R","x":["v"],"d":2.25,"p":null,"k":null,"a":["vegana","vegetariana","omnivora"],"e":"?","s":"sin verificar","c":1,"w":"https://wwoof.es/es/host/49279-un-tranquilo-y-hermoso-espacio-natural-en-interior-del-alt-emporda","co":"WWOOF 5 h x 5 días; tipi, yurta, caravana o bungalow","t":"Varias familias."},{"n":"Fundació La Plana","z":"Santa Maria d’Oló (Bages)","m":"R","x":["v","e"],"d":1.25,"p":11,"k":3,"a":["vegana","vegetariana","omnivora"],"e":"?","s":"sin verificar","c":1,"w":"https://www.fundaciolaplana.org/","co":"Voluntariado 5 h/día; dormitorio","t":"Cooperativa alternativa, agroturismo y ecoretiro. Web inaccesible."},{"n":"Masía de Cabanelles","z":"Cabanelles (Girona)","m":"R","x":["h"],"d":2,"p":null,"k":null,"a":[],"e":"laica","s":"sin verificar","c":1,"w":"","co":"Entrada de 30.000 €","t":"Masía en el bosque con varias familias, «no espiritual» (PDF)."},{"n":"IREHOM (Can Casassaies)","z":"Castellgalí (Bages)","m":"R","x":[],"d":0.8,"p":null,"k":null,"a":[],"e":"?","s":"sin verificar","c":1,"w":"https://irehom.org/","co":"","t":""},{"n":"Som Pujarnol","z":"Pujarnol (Pla de l’Estany)","m":"R","x":["h","e"],"d":1.75,"p":8,"k":5,"a":[],"e":"?","s":"sin verificar","c":2,"w":"https://bio.site/sompujarnol","co":"","t":"Buscan 1 miembro nuevo (PDF). Torre milenaria, rueda de tareas (prensa antigua)."},{"n":"Terra del Congost","z":"Castissent (Pallars Jussà)","m":"K","x":["h"],"d":3,"p":5,"k":null,"a":[],"e":"?","s":"activa","c":3,"w":"https://terradelcongost.com/","co":"","t":"Orientado a turismo. Abiertos a nuevas incorporaciones (PDF). Viven en caravana; wifi limitado."},{"n":"La Bartra","z":"Farena (Prades)","m":"T","x":["e","r"],"d":1.75,"p":null,"k":null,"a":["vegetariana"],"e":"eclectica","s":"activa","c":3,"w":"https://labartra.com/","co":"Pensión completa 64-70 €/noche; fin de semana 94-99 €","t":"Casa refugio con taichí, yoga y meditación."},{"n":"Mas Ferrerós","z":"Cerca de Figueres (Alt Empordà)","m":"R","x":["v"],"d":2,"p":null,"k":null,"a":["vegetariana"],"e":"?","s":"sin verificar","c":1,"w":"http://arcop.cat/","co":"Voluntariado 4 h x 5 días","t":"Muy aislado, requiere 4x4 (PDF)."},{"n":"Mas del Brunet","z":"Castellbell i el Vilar (Bages)","m":"R","x":[],"d":0.75,"p":null,"k":null,"a":[],"e":"?","s":"sin verificar","c":1,"w":"https://www.instagram.com/masdelbrunet/","co":"","t":""},{"n":"Mamakilla","z":"Cornellà del Terri (Pla de l’Estany)","m":"T","x":[],"d":1.67,"p":null,"k":null,"a":[],"e":"?","s":"sin verificar","c":1,"w":"https://www.mamakilla.cat/ca/","co":"","t":"Espacio de bienestar."},{"n":"Ashram El corazón de la Terreta","z":"Tremp (Pallars Jussà)","m":"T","x":[],"d":2.5,"p":null,"k":null,"a":[],"e":"?","s":"sin verificar","c":1,"w":"","co":"","t":""},{"n":"Ecovila Amat","z":"Vall d’en Bas (Garrotxa)","m":"R","x":["h"],"d":1.75,"p":null,"k":null,"a":["vegetariana"],"e":"laica","s":"suspendida","c":3,"w":"https://ecovilamat.org/","co":"250 €/mes por vivienda; integración de 1 año","t":"Suspendida indefinidamente desde octubre de 2026."},{"n":"Vidàlia","z":"Puig-reig (Berguedà)","m":"C","x":["h","v"],"d":1.25,"p":21,"k":8,"a":[],"e":"?","s":"sin verificar","c":2,"w":"https://www.vidalia.coop/","co":"15.000 € de capital social y 20 h/semana (prensa 2020)","t":"Cooperativa en una antigua colonia textil. Su web bloquea el acceso."},{"n":"La Tomassa","z":"Campins (Montseny)","m":"C","x":["h"],"d":1,"p":7,"k":5,"a":[],"e":"?","s":"sin verificar","c":2,"w":"https://emprius.cat/comunitats-fundadores/la-tomassa/","co":"","t":"Red Fundació Emprius."},{"n":"Can Tonal","z":"Sant Antoni de Vilamajor (Vallès Oriental)","m":"C","x":[],"d":0.75,"p":null,"k":null,"a":[],"e":"?","s":"sin verificar","c":2,"w":"https://cantonal.net/projecte/","co":"","t":"Espacio social y comunitario. Red Emprius."},{"n":"Cal Cases","z":"Santa Maria d’Oló (Bages)","m":"C","x":["h"],"d":1.25,"p":31,"k":null,"a":[],"e":"?","s":"sin verificar","c":2,"w":"https://calcases.info/","co":"","t":"Primera cooperativa de vivienda en cesión de uso de Cataluña (2007). Red Emprius."},{"n":"Mas Les Vinyes","z":"Sant Martí d’Albars (Lluçanès)","m":"C","x":["h","v"],"d":1.33,"p":null,"k":null,"a":[],"e":"?","s":"sin verificar","c":2,"w":"https://www.maslesvinyes.com/","co":"","t":"Comunidad intencional desde 2013, permacultura, 3 núcleos familiares. Red Emprius."},{"n":"Can Parera de Canyes","z":"Sant Pere de Vilamajor (Vallès Oriental)","m":"C","x":["h"],"d":0.75,"p":17,"k":7,"a":[],"e":"?","s":"sin verificar","c":2,"w":"https://emprius.cat/comunitats-fundadores/can-parera/","co":"","t":"Red Emprius."},{"n":"Cal Cisteller","z":"Font-rubí (Alt Penedès)","m":"R","x":[],"d":0.83,"p":null,"k":null,"a":[],"e":"?","s":"sin verificar","c":1,"w":"https://calcisteller.noblogs.org/","co":"","t":"Ateneo rural de la Xarxa de la Terra: colaborar sin dinero. Web inaccesible."},{"n":"Konvent","z":"Cal Rosal (Berguedà)","m":"A","x":["e"],"d":1.33,"p":null,"k":null,"a":[],"e":"?","s":"activa","c":3,"w":"https://konventzero.com","co":"","t":"Residencias artísticas. Abre de abril a noviembre."},{"n":"L’Olivera","z":"Vallbona de les Monges (Urgell)","m":"P","x":[],"d":1.75,"p":null,"k":null,"a":[],"e":"?","s":"activa","c":3,"w":"https://olivera.org/ca/","co":"","t":"Cooperativa de vino y aceite ecológicos con compromiso social."},{"n":"Can Calopa (L’Olivera)","z":"Collserola (Barcelona)","m":"P","x":[],"d":0.33,"p":null,"k":null,"a":[],"e":"?","s":"activa","c":3,"w":"https://olivera.org/ca/visitans/can-calopa/","co":"","t":"Residencia y enoturismo, vinculada a L’Olivera."},{"n":"Convent de Pontós","z":"Pontós (Alt Empordà)","m":"A","x":[],"d":2,"p":null,"k":null,"a":[],"e":"?","s":"sin verificar","c":1,"w":"https://www.muttecultural.org/","co":"","t":"Artistas que gestionan el convento y conviven en él."},{"n":"Can Rifà","z":"Santa Cristina d’Aro (Baix Empordà)","m":"R","x":[],"d":1.25,"p":null,"k":null,"a":[],"e":"?","s":"sin verificar","c":1,"w":"","co":"","t":""},{"n":"Casa Virupa","z":"Tavertet (Osona)","m":"T","x":["r"],"d":1.5,"p":null,"k":null,"a":[],"e":"budista","s":"sin verificar","c":1,"w":"https://www.casavirupa.com/","co":"Habitación individual 65 €, compartida 30 €","t":"Precios del PDF."},{"n":"Tushita","z":"Viladrau (Montseny)","m":"T","x":["r"],"d":1.25,"p":null,"k":null,"a":[],"e":"budista","s":"sin verificar","c":1,"w":"https://tushita.es/ca/","co":"","t":""},{"n":"Kadampa (Meditar BCN)","z":"Sant Salvador de Guardiola (Bages)","m":"T","x":["r"],"d":1,"p":null,"k":null,"a":[],"e":"budista","s":"sin verificar","c":1,"w":"https://www.meditarabcn.org/retiros/","co":"","t":""},{"n":"Sakya Tashi Ling","z":"Garraf (Sitges)","m":"T","x":["r"],"d":0.6,"p":null,"k":null,"a":[],"e":"budista","s":"sin verificar","c":1,"w":"https://monjesbudistas.org/","co":"","t":""},{"n":"Hostatgeria de Montserrat","z":"Montserrat (Bages)","m":"T","x":["r","e"],"d":1,"p":null,"k":null,"a":[],"e":"catolica","s":"sin verificar","c":1,"w":"https://abadiamontserrat.cat/hostatgeria-de-montserrat/","co":"","t":"Alta ocupación: reservar con semanas de antelación."},{"n":"Monestir de Sant Benet","z":"Montserrat (Bages)","m":"T","x":["r","v"],"d":1,"p":null,"k":null,"a":[],"e":"catolica","s":"sin verificar","c":1,"w":"https://www.monestirsantbenetmontserrat.cat/ca/hostatgeria","co":"","t":"Ofrece voluntariado."},{"n":"Centro Vipassana Dhamma Neru","z":"Santa Maria de Palautordera (Vallès Oriental)","m":"T","x":["r"],"d":0.9,"p":null,"k":null,"a":[],"e":"vipassana","s":"sin verificar","c":1,"w":"https://neru.dhamma.org/es/","co":"","t":"Retiros de meditación Vipassana."}];
+const M={R:"Comunidad residencial",C:"Cooperativa de vivienda",T:"Centro de retiros",P:"Cooperativa productiva",A:"Espacio artístico",K:"Ecocamping y turismo"};
+const Q=[
+{k:"x",l:"¿Qué buscas?",o:[["v","Voluntariado"],["e","Estancia corta"],["r","Retiro"],["h","Vivir allí"]],nm:1},
+{k:"d",l:"Distancia a Barcelona",o:[["1","Hasta 1 h"],["2","Hasta 2 h"]]},
+{k:"t",l:"Tamaño",o:[["s","Pequeña (menos de 10)"],["m","Mediana (10–30)"],["g","Grande (más de 30)"]]},
+{k:"a",l:"Alimentación",o:[["vegana","Vegana"],["vegetariana","Vegetariana"],["omnivora","Omnívora"]]},
+{k:"e",l:"Espiritualidad",o:[["laica","Laica"],["eclectica","Ecléctica"],["tradicion","Una tradición concreta"]]},
+{k:"k",l:"Niños",o:[["si","Con niños"]]}];
+const S={},MU={};
+const f=document.getElementById("f");
+f.innerHTML=Q.map(q=>`<fieldset><legend>${q.l}${q.nm?"":`<label><input type="checkbox" data-m="${q.k}"> Imprescindible</label>`}</legend><div class="ch">${q.o.map(o=>`<button type="button" data-k="${q.k}" data-v="${o[0]}" aria-pressed="false">${o[1]}</button>`).join("")}</div></fieldset>`).join("");
+f.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const{k,v}=b.dataset;S[k]=S[k]===v?"":v;f.querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",S[k]===x.dataset.v));show=8;go()});
+f.addEventListener("change",e=>{if(e.target.dataset.m){MU[e.target.dataset.m]=e.target.checked;go()}});
+const grp={budista:"tradicion",catolica:"tradicion",vipassana:"tradicion",laica:"laica",eclectica:"eclectica"};
+function mt(c,k){const v=S[k];
+ if(k==="d")return c.d<=+v?1:0;
+ if(k==="t"){if(c.p==null)return .5;const n=c.p+(c.k||0);return (v==="s"?n<10:v==="m"?n>=10&&n<=30:n>30)?1:0}
+ if(k==="a"){if(!c.a.length)return .5;return c.a.includes(v)||(v==="vegetariana"&&c.a.includes("vegana"))?1:0}
+ if(k==="e"){if(c.e==="?")return .5;return grp[c.e]===v?1:0}
+ if(k==="k"){if(c.k==null)return .5;return c.k>0?1:0}}
+const L={d:"Distancia",t:"Tamaño",a:"Alimentación",e:"Espiritualidad",k:"Niños"};
+let show=8;
+function go(){
+ const ks=Q.map(q=>q.k).filter(k=>k!=="x"&&S[k]);
+ let r=[];
+ for(const c of D){
+  if(c.s==="suspendida")continue;
+  if(S.x&&c.x.length&&!c.x.includes(S.x))continue;
+  let sum=0,rs=[],bad=0;
+  for(const k of ks){const m=mt(c,k);sum+=m;if(m===0&&MU[k])bad=1;rs.push((m===1?"✓ ":m===0?"✗ ":"? ")+L[k])}
+  if(bad)continue;
+  let sc=ks.length?sum/ks.length:.5;
+  if(S.x&&!c.x.length){sc*=.7;rs.unshift("? Experiencia sin confirmar")}
+  r.push({c,sc,rs})}
+ r.sort((a,b)=>b.sc-a.sc||b.c.c-a.c.c);
+ document.getElementById("rt").textContent=r.length?`${r.length} comunidades`:"";
+ const cf=["","Solo el PDF","Web o prensa parcial","Web verificada"];
+ document.getElementById("out").innerHTML=r.length?r.slice(0,show).map(({c,sc,rs})=>`<article class="card"><span class="pc">${ks.length||S.x?Math.round(sc*100)+"%":""}</span><h3>${c.n}</h3><p class="sub">${c.z} · ~${c.d} h · ${M[c.m]||"Por clasificar"}</p>${ks.length?`<div class="bar"><i style="width:${sc*100}%"></i></div><ul class="rs">${rs.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${c.co?`<p class="nt">${c.co}</p>`:""}${c.t?`<p class="nt">${c.t}</p>`:""}<p class="cf">${cf[c.c]} · ${c.s}${c.w?` · <a href="${c.w}" target="_blank" rel="noopener">web</a>`:""}</p></article>`).join("")+(r.length>show?`<button class="more" id="mo">Ver más (${r.length-show})</button>`:""):`<p class="emp">Ninguna cumple todo lo que marcas como imprescindible. Quita alguna casilla y prueba otra vez.</p>`;
+ const mo=document.getElementById("mo");if(mo)mo.onclick=()=>{show+=8;go()}}
+go();
+</script></body></html>
